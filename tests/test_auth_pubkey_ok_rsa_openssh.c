@@ -13,7 +13,7 @@ int test(LIBSSH2_SESSION *session)
     return test_auth_pubkey(session, 0,
                             "libssh2",
                             NULL,
-                            "keys/id_rsa_openssh.pub",
+                            NULL,
                             "keys/id_rsa_openssh");
 #else
     (void)session;
