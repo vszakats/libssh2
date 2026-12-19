@@ -85,7 +85,7 @@ int main(int argc, char *argv[])
     if(getenv("PUBKEY"))
         pubkey = getenv("PUBKEY");
 
-    port = getenv("OPENSSH_SERVER_PORT")
+    port = getenv("OPENSSH_SERVER_PORT");
     if(port)
         port_number = atoi(port);
 
