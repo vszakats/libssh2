@@ -84,6 +84,9 @@ int main(int argc, char *argv[])
     if(getenv("PUBKEY"))
         pubkey = getenv("PUBKEY");
 
+    if(getenv("OPENSSH_SERVER_PORT"))
+        port_number = atoi(getenv("OPENSSH_SERVER_PORT"));
+
     hostaddr = inet_addr(hostname);
     if(hostaddr == (uint32_t)(-1)) {
         fprintf(stderr, "Failed to convert %s host address\n", hostname);
