@@ -12,7 +12,7 @@ int test(LIBSSH2_SESSION *session)
 #if LIBSSH2_RSA_SHA2
     const char *user = getenv("FIXTURE_USER");
     /* set in Dockerfile */
-    return test_auth_pubkey(session, 0,
+    return test_auth_pubkey(session, TEST_AUTH_FROMMEM,
                             user ? user : "libssh2",
                             NULL,
                             "keys/id_rsa_pem_sha2_512_signed-cert.pub",
