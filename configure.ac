@@ -426,7 +426,7 @@ if test "$have_windows_h" != "yes"; then
 
   if test "$libssh2_cv_func_memset_s" = "no"; then
     AC_CHECK_FUNCS(explicit_bzero)
-    if test "$curl_cv_func_explicit_bzero" = "no"; then
+    if test "$ac_cv_func_explicit_bzero" = "no"; then
       AC_CHECK_FUNCS([memset_explicit])
     fi
   fi
