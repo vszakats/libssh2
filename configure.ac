@@ -186,7 +186,7 @@ fi
 dnl libz
 
 AC_ARG_WITH([libz],
-  AS_HELP_STRING([--with-libz],[Use libz for compression]),
+  AS_HELP_STRING([--with-libz],[Use libz for compression (deprecated)]),
   use_libz=$withval,
   use_libz=auto)
 
