@@ -248,17 +248,17 @@ jobs:
           - { compiler: gcc  , arch: arm64, crypto: AWS-LC                  , build: 'CM', zlib: 'ON', image: ubuntu-26.04-arm }
           - { compiler: gcc  , arch: amd64, crypto: BoringSSL               , build: 'CM', zlib: 'ON', options: '-DENABLE_DEBUG_LOGGING=ON' }
           - { compiler: gcc  , arch: amd64, crypto: LibreSSL                , build: 'CM', zlib: 'ON' }
-          - { compiler: gcc  , arch: amd64, crypto: mbedTLS-from-source     , build: 'AM', zlib: 'ON', image: ubuntu-26.04, container: 'podman',
+          - { compiler: gcc  , arch: amd64, crypto: mbedTLS-from-source     , build: 'AM', zlib: 'ON', image: ubuntu-26.04, container_cmd: 'podman',
               options: '--with-crypto=mbedtls --with-libmbedcrypto-prefix=/home/runner/usr LDFLAGS=-Wl,-rpath,/home/runner/usr/lib' }
           - { compiler: gcc  , arch: i386 , crypto: mbedTLS-prev            , build: 'CM', zlib: 'ON', image: ubuntu-26.04 }
           - { compiler: gcc  , arch: amd64, crypto: OpenSSL                 , build: 'AM', zlib: 'OFF', test: 'legacy-options' }
-          - { compiler: clang, arch: amd64, crypto: OpenSSL                 , build: 'AM', zlib: 'OFF', container: 'podman' }
+          - { compiler: clang, arch: amd64, crypto: OpenSSL                 , build: 'AM', zlib: 'OFF', container_cmd: 'podman' }
           - { compiler: clang, arch: amd64, crypto: OpenSSL                 , build: 'AM', zlib: 'ON', target: 'distcheck' }
           - { compiler: clang, arch: amd64, crypto: OpenSSL                 , build: 'AM', zlib: 'ON', target: 'maketgz' }
-          - { compiler: gcc  , arch: amd64, crypto: OpenSSL-4-no-deprecated , build: 'CM', zlib: 'ON', image: ubuntu-26.04, container: 'podman' }
-          - { compiler: clang, arch: arm64, crypto: OpenSSL-3-from-source   , build: 'CM', zlib: 'ON', image: ubuntu-24.04, container: 'podman' }
+          - { compiler: gcc  , arch: amd64, crypto: OpenSSL-4-no-deprecated , build: 'CM', zlib: 'ON', image: ubuntu-26.04, container_cmd: 'podman' }
+          - { compiler: clang, arch: arm64, crypto: OpenSSL-3-from-source   , build: 'CM', zlib: 'ON', image: ubuntu-24.04, container_cmd: 'podman' }
           - { compiler: gcc  , arch: amd64, crypto: OpenSSL-111-from-source , build: 'CM', zlib: 'ON', image: ubuntu-26.04 }
-          - { compiler: clang, arch: amd64, crypto: wolfSSL-from-source     , build: 'CM', zlib: 'ON', image: ubuntu-26.04, container: 'podman' }
+          - { compiler: clang, arch: amd64, crypto: wolfSSL-from-source     , build: 'CM', zlib: 'ON', image: ubuntu-26.04, container_cmd: 'podman' }
     env:
       CC: ${{ matrix.compiler == 'clang-tidy' && 'clang' || matrix.compiler }}
       MATRIX_ARCH: ${{ matrix.compiler == 'clang-tidy' && 'arm64' || matrix.arch }}
@@ -604,7 +604,7 @@ jobs:
         if: ${{ !matrix.target && matrix.compiler != 'clang-tidy' }}
         timeout-minutes: 10
         env:
-          FIXTURE_CONTAINER_CMD: ${{ matrix.container || 'docker' }}
+          FIXTURE_CONTAINER_CMD: ${{ matrix.container_cmd || 'docker' }}
         run: |
           if [[ "${MATRIX_CRYPTO}" = 'mbedTLS-'* ]]; then
             export FIXTURE_TRACE_ALL_CONNECT=1  # try to close in on CI failures
