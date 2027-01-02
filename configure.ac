@@ -512,7 +512,7 @@ AC_MSG_NOTICE([summary of build options:
   Library types:       Shared=${enable_shared}, Static=${enable_static}
   Crypto library:      ${found_crypto_str}
   WinCNG ECDSA:        $wincng_ecdsa
-  zlib compression:    ${found_libz}
+  zlib compression:    ${found_libz} (deprecated)
   Deprecated APIs:     $with_deprecated
   Debug build:         $enable_debug
   Build examples:      $build_examples
