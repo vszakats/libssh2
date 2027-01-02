@@ -49,6 +49,10 @@ Deprecation notices:
   mbedTLS <3.6, wolfSSL <5.7.0, zlib <1.2.5.2, old/classic mingw,
   mingw-w64 <3.0.
 
+- This release deprecates support for ZLIB compression, following
+  OpenSSH's announcement:
+  https://www.openssh.org/txt/release-10.7
+
 - ECC support with nistp256, nistp384, nistp521 curves is required
   for OpenSSL (and forks), mbedTLS and wolfSSL.
 
